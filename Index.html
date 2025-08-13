@@ -1,0 +1,46 @@
+ html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Traductor Yandex Flotante</title>
+  <style>
+    #yandexBubble {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 9999;
+      background: #ffffff;
+      padding: 10px;
+      border: 2px solid #ccc;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+    textarea {
+      width: 250px;
+      height: 100px;
+    }
+    button {
+      margin-top: 5px;
+      padding: 5px 10px;
+    }
+  </style>
+</head>
+<body>
+
+<div id="yandexBubble">
+  <textarea id="inputText" placeholder="Texto en inglés..."></textarea><br>
+  <button onclick="translateText()">Traducir</button>
+  <div id="output"></div>
+</div>
+
+<script>
+function translateText() {
+  const text = document.getElementById("inputText").value;
+  const url = `https://translate.yandex.com/?lang=en-es&text=${encodeURIComponent(text)}`;
+  window.open(url, '_blank');
+}
+</script>
+
+</body>
+</html>
